@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finanzas Mariam — tu extracto, ordenado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,500;1,6..96,600&family=Playfair+Display:ital,wght@1,500;1,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12181F;
+    --bg-soft:#1A222B;
+    --panel:#1C2530;
+    --paper:#F8F1F0;
+    --paper-line:#E7D9DA;
+    --ink:#2A2226;
+    --ink-soft:#8A6E72;
+    --rose:#D98BA0;
+    --rose-deep:#B5637A;
+    --rose-pale:rgba(217,139,160,0.14);
+    --sage:#8FA7B3;
+    --sage-line:#2B3642;
+    --rust:#C1553D;
+    --green:#5A9178;
+    --cream:#F3EEEC;
+    --cream-dim:#B9B2B8;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{
+    max-width:760px;
+    margin:0 auto;
+    padding:2.5rem 1.25rem 4rem;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  .hidden{display:none !important;}
+
+  /* ---------- HERO ---------- */
+  .hero{text-align:center; margin-bottom:1.5rem;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px; letter-spacing:0.18em;
+    color:var(--rose); margin:0 0 0.6rem;
+    text-transform:uppercase;
+  }
+  .logo{
+    font-family:'Bodoni Moda',serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size:clamp(2.1rem,7.5vw,3.2rem);
+    letter-spacing:-0.005em;
+    margin:0 0 0.5rem;
+    color:var(--cream);
+  }
+  .logo-script{
+    display:block;
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:0.32em;
+    color:var(--rose);
+    letter-spacing:0.04em;
+    margin-top:0.25em;
+  }
+  .tagline{
+    color:var(--cream-dim);
+    font-size:15px;
+    max-width:440px;
+    margin:0 auto;
+  }
+
+  /* ---------- BRACELET DIVIDER ---------- */
+  .bracelet{
+    height:10px;
+    margin:1.75rem auto 2rem;
+    max-width:320px;
+    background-image:
+      radial-gradient(circle, var(--rose) 2.6px, transparent 3px),
+      radial-gradient(circle, var(--sage) 2.6px, transparent 3px);
+    background-size:32px 10px, 32px 10px;
+    background-position:0 center, 16px center;
+    opacity:0.65;
+  }
+
+  /* ---------- PANELS ---------- */
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--sage-line);
+    border-radius:var(--radius);
+    padding:1.5rem;
+    margin-bottom:1.25rem;
+  }
+
+  /* ---------- DROPZONE ---------- */
+  .dropzone{
+    border:1.5px dashed var(--sage-line);
+    border-radius:var(--radius);
+    padding:2.2rem 1.25rem;
+    text-align:center;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .dropzone.drag-over{
+    border-color:var(--rose);
+    background:var(--rose-pale);
+  }
+  .dropzone-icon{
+    width:40px;height:40px;margin:0 auto 1rem;
+    color:var(--sage);
+  }
+  .dropzone-actions{
+    display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;
+    margin-bottom:0.9rem;
+  }
+  .hint{font-size:13px; color:var(--cream-dim); margin:0;}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    font-weight:500;
+    padding:0.7rem 1.3rem;
+    border-radius:8px;
+    border:1px solid transparent;
+    cursor:pointer;
+    display:inline-flex; align-items:center; gap:0.5rem;
+    transition:transform .1s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:var(--rose); color:#2E1620; border-color:var(--rose);}
+  .btn-primary:hover{background:#E29EB0;}
+  .btn-secondary{background:transparent; color:var(--cream); border-color:var(--sage-line);}
+  .btn-secondary:hover{background:var(--bg-soft);}
+  .btn-ghost{background:transparent; color:var(--cream-dim); border-color:transparent; font-size:13px;}
+  .btn-ghost:hover{color:var(--cream);}
+  .btn-danger-ghost{background:transparent; color:var(--rust); border-color:transparent; font-size:13px;}
+  .btn-danger-ghost:hover{text-decoration:underline;}
+  .btn:focus-visible{outline:2px solid var(--rose); outline-offset:2px;}
+  .btn:disabled{opacity:0.5; cursor:not-allowed;}
+
+  /* ---------- VIDEO OPTIONS ---------- */
+  .video-row{display:flex; align-items:center; gap:0.9rem; margin-bottom:1rem; flex-wrap:wrap;}
+  .video-row label{font-size:14px; color:var(--cream-dim);}
+  input[type=range]{flex:1; min-width:140px; accent-color:var(--rose);}
+  .interval-label{font-family:'IBM Plex Mono',monospace; font-size:13px; min-width:38px; text-align:right;}
+
+  /* ---------- PREVIEW GRID ---------- */
+  .preview-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(96px,1fr));
+    gap:0.6rem;
+    margin-bottom:1.1rem;
+  }
+  .thumb{
+    position:relative;
+    aspect-ratio:1/1;
+    border-radius:8px;
+    overflow:hidden;
+    border:1px solid var(--sage-line);
+    display:block;
+    background:var(--bg-soft);
+  }
+  .thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .thumb-remove{
+    position:absolute; top:4px; right:4px;
+    width:22px; height:22px; border-radius:50%;
+    background:rgba(18,24,31,0.85); color:var(--cream);
+    border:none; font-size:14px; line-height:1;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+  .frame-thumb{cursor:pointer;}
+  .frame-thumb.excluded img{opacity:0.32; filter:grayscale(1);}
+  .frame-check{position:absolute; top:6px; left:6px; width:18px; height:18px; accent-color:var(--rose);}
+  .frame-time{
+    position:absolute; bottom:0; left:0; right:0;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px; text-align:center; padding:2px 0;
+    background:rgba(18,24,31,0.75); color:var(--cream-dim);
+  }
+  .preview-actions{display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;}
+  .preview-count{font-size:13px; color:var(--cream-dim);}
+
+  /* ---------- PROGRESS ---------- */
+  .progress-track{
+    height:6px; border-radius:4px; background:var(--bg-soft);
+    overflow:hidden; margin-bottom:0.7rem;
+  }
+  .progress-fill{
+    height:100%; width:0%; background:var(--rose);
+    transition:width .25s ease;
+  }
+  #progressLabel{font-size:13px; color:var(--cream-dim); margin:0 0 0.8rem;}
+  #progressLog{list-style:none; margin:0; padding:0; font-size:13px; font-family:'IBM Plex Mono',monospace;}
+  #progressLog li{padding:3px 0; color:var(--cream-dim); border-bottom:1px solid var(--sage-line);}
+  #progressLog li.warn{color:var(--rose);}
+  #progressLog li:last-child{border-bottom:none;}
+
+  /* ---------- RECEIPT ---------- */
+  .receipt-wrap{position:relative; padding:14px 0; margin-bottom:0.9rem;}
+  .receipt{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:2px;
+    padding:1.6rem 1.5rem 1.2rem;
+    position:relative;
+    font-family:Calibri,'Segoe UI','Trebuchet MS',Arial,sans-serif;
+  }
+  .receipt::before,.receipt::after{
+    content:"";
+    position:absolute; left:0; right:0; height:11px;
+    background-image:radial-gradient(circle at 9px 50%, var(--bg) 5.5px, transparent 6.5px);
+    background-size:18px 11px;
+    background-repeat:repeat-x;
+  }
+  .receipt::before{top:-6px;}
+  .receipt::after{bottom:-6px;}
+  .receipt-head{text-align:center; margin-bottom:1rem; font-family:Calibri,'Segoe UI','Trebuchet MS',Arial,sans-serif;}
+  .receipt-title{font-size:22px; font-weight:700; letter-spacing:0.01em; margin:0;}
+  .receipt-sub{font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); margin:2px 0 0;}
+  .receipt-table{width:100%; border-collapse:collapse; font-size:13px;}
+  .receipt-table thead th{
+    text-align:left; font-size:10px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--ink-soft); font-weight:500; padding-bottom:6px;
+    border-bottom:1px dashed var(--paper-line);
+  }
+  .receipt-table th:last-child,.receipt-table td:last-child{width:52px; text-align:right;}
+  .receipt-table th:nth-child(3),.receipt-table td:nth-child(3){text-align:right;}
+  .receipt-table td{
+    padding:7px 4px; border-bottom:1px dashed var(--paper-line);
+    vertical-align:top; outline:none;
+  }
+  .receipt-table td[contenteditable=true]:focus{background:var(--rose-pale); border-radius:3px;}
+  .cell-fecha{width:78px; white-space:nowrap;}
+  .cell-monto{font-weight:500; white-space:nowrap;}
+  .row-abono .cell-monto{color:var(--green);}
+  .row-cargo .cell-monto{color:var(--rust);}
+  .cell-actions{white-space:nowrap; text-align:right;}
+  .row-toggle,.row-delete{
+    border:none; background:none; cursor:pointer; font-size:15px;
+    color:var(--ink-soft); width:20px; height:20px; border-radius:4px;
+  }
+  .row-toggle:hover,.row-delete:hover{background:var(--paper-line);}
+  .era-row td{
+    padding:12px 4px 5px; border-bottom:none;
+    font-family:Calibri,'Segoe UI','Trebuchet MS',Arial,sans-serif; font-weight:700; font-size:13px;
+    letter-spacing:0.02em; color:var(--rose-deep);
+  }
+  .era-row:first-child td{padding-top:2px;}
+  .era-count{font-family:Calibri,'Segoe UI','Trebuchet MS',Arial,sans-serif; font-weight:400; font-size:11px; color:var(--ink-soft); text-transform:none; letter-spacing:0;}
+  .receipt-totals{margin-top:0.9rem; padding-top:0.7rem; border-top:1px solid var(--ink);}
+  .totals-row{display:flex; justify-content:space-between; font-size:13px; padding:2px 0; color:var(--ink-soft);}
+  .totals-final{font-weight:600; color:var(--ink); font-size:14px; margin-top:2px;}
+
+  .results-actions{display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center; justify-content:space-between;}
+  .results-actions-left{display:flex; gap:0.6rem; flex-wrap:wrap;}
+  .storage-note{font-size:12px; color:var(--cream-dim); margin:0 0 0.9rem;}
+  .empty-note{font-size:13px; color:var(--ink-soft); text-align:center; padding:1rem 0;}
+
+  /* ---------- MONTH NAV ---------- */
+  .month-nav{
+    display:flex; align-items:center; justify-content:center; gap:0.5rem;
+    margin-bottom:1.1rem; flex-wrap:wrap;
+  }
+  .month-nav-btn{
+    width:34px; height:34px; flex:none; border-radius:8px;
+    border:1px solid var(--sage-line); background:transparent;
+    color:var(--cream); font-size:16px; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Inter',sans-serif;
+  }
+  .month-nav-btn:hover:not(:disabled){background:var(--bg-soft);}
+  .month-nav-btn:disabled{opacity:0.3; cursor:not-allowed;}
+  .month-nav-btn:focus-visible{outline:2px solid var(--rose); outline-offset:2px;}
+  .month-select{
+    font-family:'Bodoni Moda',serif; font-style:italic; font-weight:600;
+    font-size:14px; color:var(--rose); background:var(--panel);
+    border:1px solid var(--sage-line); border-radius:8px; padding:0.45rem 0.6rem;
+    min-width:160px; text-align:center; text-align-last:center; cursor:pointer;
+  }
+  .month-select:focus-visible{outline:2px solid var(--rose); outline-offset:2px;}
+  .month-today-btn{font-size:12px; padding:0.5rem 0.75rem;}
+
+  /* ---------- TABS ---------- */
+  .tabs{display:flex; gap:0.5rem; margin-bottom:1rem;}
+  .tab-btn{
+    flex:1; padding:0.65rem 1rem; border-radius:8px;
+    border:1px solid var(--sage-line); background:transparent;
+    color:var(--cream-dim); font-size:13px; font-weight:500;
+    font-family:'Inter',sans-serif; cursor:pointer;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .tab-btn.active{background:var(--rose-pale); border-color:var(--rose); color:var(--rose);}
+  .tab-btn:focus-visible{outline:2px solid var(--rose); outline-offset:2px;}
+
+  /* ---------- CATEGORY SELECT ---------- */
+  .receipt-table-scroll{overflow-x:auto;}
+  .cell-cat{width:100px;}
+  .cat-select{
+    font-family:Calibri,'Segoe UI','Trebuchet MS',Arial,sans-serif;
+    font-size:12px;
+    background:transparent;
+    border:1px solid var(--paper-line);
+    border-radius:4px;
+    color:var(--ink-soft);
+    padding:4px 3px;
+    width:100%;
+    max-width:98px;
+  }
+  .cat-select.is-set{color:var(--ink); border-color:var(--rose); background:var(--rose-pale);}
+  .row-flash{animation:flashRow 0.7s ease;}
+  @keyframes flashRow{ from{background:var(--rose-pale);} to{background:transparent;} }
+
+  /* ---------- GASTOS DIVIDIDOS ---------- */
+  .unassigned-note{font-size:12.5px; color:var(--cream-dim); margin:0 0 1rem; text-align:center;}
+  .divided-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:0.9rem;
+  }
+  .divided-card{
+    background:var(--paper); color:var(--ink); border-radius:10px;
+    padding:1.1rem 1.2rem; font-family:Calibri,'Segoe UI','Trebuchet MS',Arial,sans-serif;
+  }
+  .divided-card h3{
+    font-family:Calibri,'Segoe UI','Trebuchet MS',Arial,sans-serif; font-size:17px; font-weight:700;
+    margin:0 0 0.7rem; color:var(--rose-deep);
+  }
+  .divided-row{
+    display:flex; justify-content:space-between; align-items:baseline; gap:0.6rem;
+    font-size:12.5px; padding:5px 0; border-bottom:1px dashed var(--paper-line);
+  }
+  .divided-row:last-of-type{border-bottom:none;}
+  .divided-desc{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; min-width:0;}
+  .divided-date{color:var(--ink-soft); font-size:11px; margin-right:6px;}
+  .divided-amount{white-space:nowrap; font-weight:500;}
+  .divided-abono{color:var(--green);}
+  .divided-cargo{color:var(--rust);}
+  .divided-remove{border:none; background:none; color:var(--ink-soft); cursor:pointer; font-size:13px; padding:0 0 0 6px;}
+  .divided-empty{font-size:12px; color:var(--ink-soft); font-style:italic;}
+  .divided-subtotal{
+    margin-top:0.7rem; padding-top:0.6rem; border-top:1px solid var(--ink);
+    display:flex; justify-content:space-between; font-weight:600; font-size:13px;
+  }
+
+  .footer{
+    margin-top:2.5rem; text-align:center;
+    font-size:12px; color:var(--cream-dim); opacity:0.85;
+  }
+  .footer p{max-width:440px; margin:0 auto; font-family:'Playfair Display',serif; font-style:italic; font-weight:500; font-size:15px; line-height:1.5; color:var(--rose);}
+
+  #imgInput,#videoInput{display:none;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <p class="eyebrow">Tu extracto, ordenado</p>
+    <h1 class="logo">Finanzas Mariam<span class="logo-script">tu historial, tu era</span></h1>
+    <p class="tagline">Sube capturas o un video de tu extracto bancario. Finanzas Mariam lee cada movimiento y va armando tu historial — todo aquí mismo, sin plantillas ni hojas de cálculo.</p>
+  </header>
+
+  <div class="bracelet" aria-hidden="true"></div>
+
+  <section id="uploadSection" class="panel">
+    <div id="dropzone" class="dropzone">
+      <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="M3 15l4.5-4.5a2 2 0 0 1 2.8 0L14 14"/>
+        <circle cx="16" cy="9" r="1.6"/>
+      </svg>
+      <div class="dropzone-actions">
+        <label class="btn btn-primary" for="imgInput">Subir capturas</label>
+        <label class="btn btn-secondary" for="videoInput">Subir video de pantalla</label>
+      </div>
+      <p class="hint">Arrastra tus archivos aquí, o tócalos para elegir.<br>No se guardan en ningún servidor: pasan por tu navegador y por Claude solo para leerlos.</p>
+    </div>
+    <input type="file" id="imgInput" accept="image/*" multiple>
+    <input type="file" id="videoInput" accept="video/*">
+  </section>
+
+  <section id="videoOptions" class="panel hidden">
+    <div class="video-row">
+      <label for="intervalSlider">Capturar un fotograma cada</label>
+      <input type="range" id="intervalSlider" min="1" max="5" step="0.5" value="2">
+      <span class="interval-label" id="intervalLabel">2.0 s</span>
+    </div>
+    <button id="extractBtn" class="btn btn-primary">Extraer fotogramas del video</button>
+    <p class="hint" id="videoHint" style="margin-top:0.6rem;"></p>
+  </section>
+
+  <section id="previewSection" class="panel hidden">
+    <div class="preview-grid" id="previewGrid"></div>
+    <div class="preview-actions">
+      <span class="preview-count" id="previewCount"></span>
+      <button id="processBtn" class="btn btn-primary">Procesar movimientos</button>
+    </div>
+  </section>
+
+  <section id="progressSection" class="panel hidden">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <p id="progressLabel">Empezando…</p>
+    <ul id="progressLog"></ul>
+  </section>
+
+  <section id="resultsSection" class="hidden">
+    <p class="storage-note">Guardado en este navegador, no en un servidor. Cada extracto que subas se suma a tu historial de aquí.</p>
+
+    <div class="month-nav">
+      <button id="monthPrevBtn" class="month-nav-btn" type="button" aria-label="Mes anterior">‹</button>
+      <select id="monthSelect" class="month-select" aria-label="Elegir mes"></select>
+      <button id="monthNextBtn" class="month-nav-btn" type="button" aria-label="Mes siguiente">›</button>
+      <button id="monthTodayBtn" class="btn btn-ghost month-today-btn hidden" type="button">Volver al mes actual</button>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" id="tabBtnHistorial" data-tab="historial" role="tab" aria-selected="true">Historial</button>
+      <button class="tab-btn" id="tabBtnDividido" data-tab="dividido" role="tab" aria-selected="false">Gastos divididos</button>
+    </div>
+
+    <div id="tabHistorial">
+      <div class="receipt-wrap">
+        <div class="receipt" id="receipt">
+          <div class="receipt-head">
+            <p class="receipt-title">Finanzas Mariam</p>
+            <p class="receipt-sub" id="receiptSub">tu historial de movimientos</p>
+          </div>
+          <div class="receipt-table-scroll">
+            <table class="receipt-table">
+              <thead>
+                <tr><th>Fecha</th><th>Descripción</th><th>Monto</th><th>Categoría</th><th></th></tr>
+              </thead>
+              <tbody id="txBody"></tbody>
+            </table>
+          </div>
+          <div id="emptyNote" class="empty-note hidden">Aún no hay movimientos guardados. Sube un extracto o agrega una fila a mano.</div>
+          <div class="receipt-totals">
+            <div class="totals-row"><span>Total gastos</span><span id="totalGastos">0</span></div>
+            <div class="totals-row"><span>Total abonos</span><span id="totalAbonos">0</span></div>
+            <div class="totals-row totals-final"><span>Saldo neto</span><span id="totalNeto">0</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="results-actions">
+        <div class="results-actions-left">
+          <button id="addRowBtn" class="btn btn-secondary">Agregar fila</button>
+          <button id="exportCsvBtn" class="btn btn-ghost">Exportar copia (.csv)</button>
+        </div>
+        <button id="clearHistoryBtn" class="btn btn-danger-ghost">Vaciar historial</button>
+      </div>
+    </div>
+
+    <div id="tabDividido" class="hidden">
+      <p class="unassigned-note" id="unassignedNote"></p>
+      <div class="divided-grid" id="dividedGrid"></div>
+    </div>
+  </section>
+
+  <div class="bracelet" aria-hidden="true"></div>
+
+  <footer class="footer">
+    <p>Porque cada mes también tiene su propia era. Hecha con cariño — y con el número 13, por si las moscas.</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STORAGE_KEY = 'recibo_historial_v1';
+
+  var state = {
+    images: [],
+    videoFile: null,
+    frames: [],
+    transactions: [],
+    txCounter: 0,
+    selectedMonth: null
+  };
+
+  var el = {
+    dropzone: document.getElementById('dropzone'),
+    imgInput: document.getElementById('imgInput'),
+    videoInput: document.getElementById('videoInput'),
+    videoOptions: document.getElementById('videoOptions'),
+    intervalSlider: document.getElementById('intervalSlider'),
+    intervalLabel: document.getElementById('intervalLabel'),
+    extractBtn: document.getElementById('extractBtn'),
+    videoHint: document.getElementById('videoHint'),
+    previewSection: document.getElementById('previewSection'),
+    previewGrid: document.getElementById('previewGrid'),
+    previewCount: document.getElementById('previewCount'),
+    processBtn: document.getElementById('processBtn'),
+    progressSection: document.getElementById('progressSection'),
+    progressFill: document.getElementById('progressFill'),
+    progressLabel: document.getElementById('progressLabel'),
+    progressLog: document.getElementById('progressLog'),
+    resultsSection: document.getElementById('resultsSection'),
+    txBody: document.getElementById('txBody'),
+    emptyNote: document.getElementById('emptyNote'),
+    totalGastos: document.getElementById('totalGastos'),
+    totalAbonos: document.getElementById('totalAbonos'),
+    totalNeto: document.getElementById('totalNeto'),
+    exportCsvBtn: document.getElementById('exportCsvBtn'),
+    addRowBtn: document.getElementById('addRowBtn'),
+    clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+    uploadSection: document.getElementById('uploadSection'),
+    tabBtnHistorial: document.getElementById('tabBtnHistorial'),
+    tabBtnDividido: document.getElementById('tabBtnDividido'),
+    tabHistorial: document.getElementById('tabHistorial'),
+    tabDividido: document.getElementById('tabDividido'),
+    dividedGrid: document.getElementById('dividedGrid'),
+    unassignedNote: document.getElementById('unassignedNote'),
+    receiptSub: document.getElementById('receiptSub'),
+    monthPrevBtn: document.getElementById('monthPrevBtn'),
+    monthNextBtn: document.getElementById('monthNextBtn'),
+    monthSelect: document.getElementById('monthSelect'),
+    monthTodayBtn: document.getElementById('monthTodayBtn')
+  };
+
+  var CATEGORIES = [
+    { value: 'mariam', label: 'Mariam' },
+    { value: 'casita', label: 'Casita' },
+    { value: 'marce', label: 'Marce' },
+    { value: 'otros', label: 'Otros' }
+  ];
+
+  var MAX_IMAGES = 30;
+  var MAX_FRAMES = 40;
+
+  /* ---------------- Utilidades ---------------- */
+
+  function nextId(){ state.txCounter += 1; return 'tx_' + Date.now() + '_' + state.txCounter; }
+
+  function escapeHtml(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function toNumber(v){
+    if (typeof v === 'number') return Math.abs(v);
+    if (!v) return 0;
+    var s = String(v).replace(/[^\d.,-]/g,'');
+    if (s.indexOf(',') !== -1 && s.indexOf('.') !== -1){
+      s = s.replace(/,/g,'');
+    } else if (s.indexOf(',') !== -1 && s.indexOf('.') === -1){
+      s = s.replace(',', '.');
+    }
+    var n = parseFloat(s);
+    return isNaN(n) ? 0 : Math.abs(n);
+  }
+
+  function formatNumber(n){
+    return new Intl.NumberFormat('es-CO', {maximumFractionDigits:2}).format(n || 0);
+  }
+
+  function triggerDownload(blob, filename){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function show(node){ node.classList.remove('hidden'); }
+  function hide(node){ node.classList.add('hidden'); }
+
+  /* ---------------- Historial persistente (localStorage) ---------------- */
+
+  function loadHistorial(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch(e){
+      return [];
+    }
+  }
+
+  function saveHistorial(list){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+    catch(e){ /* almacenamiento no disponible, se sigue trabajando en memoria */ }
+  }
+
+  function txKey(t){
+    return (t.fecha || '').toLowerCase() + '|' + (t.descripcion || '').toLowerCase().trim() + '|' + t.monto + '|' + t.tipo;
+  }
+
+  function mergeIntoHistorial(newTxs){
+    var current = state.transactions;
+    var seen = {};
+    current.forEach(function(t){ seen[txKey(t)] = true; });
+    newTxs.forEach(function(t){
+      var key = txKey(t);
+      if (!seen[key]){
+        seen[key] = true;
+        current.push(t);
+      }
+    });
+    current.sort(function(a, b){ return (a.fecha || '').localeCompare(b.fecha || ''); });
+    state.transactions = current;
+    saveHistorial(current);
+  }
+
+  /* ---------------- Selección de imágenes ---------------- */
+
+  function addImageFiles(fileList){
+    var files = Array.prototype.slice.call(fileList).filter(function(f){
+      return f.type.indexOf('image/') === 0;
+    });
+    var room = MAX_IMAGES - state.images.length;
+    files = files.slice(0, Math.max(room, 0));
+    files.forEach(function(file){
+      var id = 'img_' + Math.random().toString(36).slice(2);
+      var item = { id: id, file: file, dataUrl: null };
+      state.images.push(item);
+      fileToResizedDataUrl(file, 1500).then(function(dataUrl){
+        item.dataUrl = dataUrl;
+        renderPreview();
+      }).catch(function(){
+        item.dataUrl = null;
+      });
+    });
+    renderPreview();
+  }
+
+  function fileToResizedDataUrl(file, maxDim){
+    return new Promise(function(resolve, reject){
+      var reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = function(e){
+        var img = new Image();
+        img.onload = function(){
+          var w = img.width, h = img.height;
+          var scale = Math.min(1, maxDim / Math.max(w, h));
+          var canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(w * scale));
+          canvas.height = Math.max(1, Math.round(h * scale));
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.85));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ---------------- Video: extracción de fotogramas ---------------- */
+
+  function seekTo(video, t){
+    return new Promise(function(resolve){
+      function onSeeked(){ video.removeEventListener('seeked', onSeeked); resolve(); }
+      video.addEventListener('seeked', onSeeked);
+      video.currentTime = t;
+    });
+  }
+
+  function extractFrames(file, intervalSec){
+    return new Promise(function(resolve, reject){
+      var video = document.createElement('video');
+      video.preload = 'auto';
+      video.muted = true;
+      video.playsInline = true;
+      video.style.position = 'fixed';
+      video.style.left = '-9999px';
+      document.body.appendChild(video);
+      video.src = URL.createObjectURL(file);
+
+      video.addEventListener('loadedmetadata', async function(){
+        try{
+          var duration = video.duration || 0;
+          var times = [];
+          for (var t = 0.15; t < duration; t += intervalSec) times.push(t);
+          if (times.length === 0) times.push(0);
+          if (times.length > MAX_FRAMES){
+            var step = times.length / MAX_FRAMES;
+            var resampled = [];
+            for (var i = 0; i < MAX_FRAMES; i++) resampled.push(times[Math.floor(i * step)]);
+            times = resampled;
+          }
+          var maxW = 1300;
+          var scale = Math.min(1, maxW / video.videoWidth);
+          var canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+          canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+          var ctx = canvas.getContext('2d');
+          var out = [];
+          for (var j = 0; j < times.length; j++){
+            await seekTo(video, times[j]);
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            out.push({
+              id: 'frame_' + j + '_' + Math.random().toString(36).slice(2),
+              time: times[j],
+              dataUrl: canvas.toDataURL('image/jpeg', 0.82),
+              included: true
+            });
+          }
+          URL.revokeObjectURL(video.src);
+          document.body.removeChild(video);
+          resolve(out);
+        } catch(err){
+          document.body.removeChild(video);
+          reject(err);
+        }
+      });
+      video.addEventListener('error', function(){
+        try{ document.body.removeChild(video); }catch(e){}
+        reject(new Error('No se pudo leer el video.'));
+      });
+    });
+  }
+
+  function formatTime(t){
+    var m = Math.floor(t / 60);
+    var s = Math.floor(t % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  /* ---------------- Vista previa ---------------- */
+
+  function renderPreview(){
+    var grid = el.previewGrid;
+    grid.innerHTML = '';
+
+    state.images.forEach(function(item){
+      var div = document.createElement('div');
+      div.className = 'thumb';
+      div.dataset.id = item.id;
+      div.innerHTML = (item.dataUrl ? '<img src="' + item.dataUrl + '" alt="captura">' : '') +
+        '<button class="thumb-remove" data-action="remove-image" title="Quitar">×</button>';
+      grid.appendChild(div);
+    });
+
+    state.frames.forEach(function(f){
+      var label = document.createElement('label');
+      label.className = 'thumb frame-thumb' + (f.included ? '' : ' excluded');
+      label.dataset.id = f.id;
+      label.innerHTML =
+        '<img src="' + f.dataUrl + '" alt="fotograma">' +
+        '<input type="checkbox" class="frame-check" ' + (f.included ? 'checked' : '') + '>' +
+        '<span class="frame-time">' + formatTime(f.time) + '</span>';
+      grid.appendChild(label);
+    });
+
+    var totalActive = state.images.length + state.frames.filter(function(f){ return f.included; }).length;
+    el.previewCount.textContent = totalActive + (totalActive === 1 ? ' imagen lista' : ' imágenes listas');
+    el.processBtn.disabled = totalActive === 0;
+
+    if (state.images.length > 0 || state.frames.length > 0){
+      show(el.previewSection);
+    } else {
+      hide(el.previewSection);
+    }
+  }
+
+  el.previewGrid.addEventListener('click', function(e){
+    var removeBtn = e.target.closest('[data-action="remove-image"]');
+    if (removeBtn){
+      var thumb = removeBtn.closest('.thumb');
+      var id = thumb.dataset.id;
+      state.images = state.images.filter(function(i){ return i.id !== id; });
+      renderPreview();
+      return;
+    }
+    var checkbox = e.target.closest('.frame-check');
+    if (checkbox){
+      var frameThumb = checkbox.closest('.frame-thumb');
+      var fid = frameThumb.dataset.id;
+      var frame = state.frames.find(function(f){ return f.id === fid; });
+      if (frame){
+        setTimeout(function(){
+          frame.included = checkbox.checked;
+          renderPreview();
+        }, 0);
+      }
+    }
+  });
+
+  /* ---------------- Eventos de carga ---------------- */
+
+  el.imgInput.addEventListener('change', function(){
+    if (this.files && this.files.length){
+      state.frames = [];
+      hide(el.videoOptions);
+      addImageFiles(this.files);
+    }
+    this.value = '';
+  });
+
+  el.videoInput.addEventListener('change', function(){
+    if (this.files && this.files[0]){
+      state.images = [];
+      state.videoFile = this.files[0];
+      el.videoHint.textContent = 'Video listo: ' + state.videoFile.name + '. Ajusta el intervalo y extrae los fotogramas.';
+      show(el.videoOptions);
+      hide(el.previewSection);
+    }
+    this.value = '';
+  });
+
+  el.intervalSlider.addEventListener('input', function(){
+    el.intervalLabel.textContent = parseFloat(this.value).toFixed(1) + ' s';
+  });
+
+  el.extractBtn.addEventListener('click', async function(){
+    if (!state.videoFile) return;
+    el.extractBtn.disabled = true;
+    el.extractBtn.textContent = 'Extrayendo fotogramas…';
+    try{
+      var interval = parseFloat(el.intervalSlider.value);
+      var frames = await extractFrames(state.videoFile, interval);
+      state.frames = frames;
+      renderPreview();
+    } catch(err){
+      el.videoHint.textContent = 'No se pudo procesar el video: ' + err.message;
+    } finally {
+      el.extractBtn.disabled = false;
+      el.extractBtn.textContent = 'Extraer fotogramas del video';
+    }
+  });
+
+  ['dragenter','dragover'].forEach(function(evt){
+    el.dropzone.addEventListener(evt, function(e){
+      e.preventDefault(); e.stopPropagation();
+      el.dropzone.classList.add('drag-over');
+    });
+  });
+  ['dragleave','drop'].forEach(function(evt){
+    el.dropzone.addEventListener(evt, function(e){
+      e.preventDefault(); e.stopPropagation();
+      el.dropzone.classList.remove('drag-over');
+    });
+  });
+  el.dropzone.addEventListener('drop', function(e){
+    var files = e.dataTransfer.files;
+    if (!files || !files.length) return;
+    var hasVideo = Array.prototype.some.call(files, function(f){ return f.type.indexOf('video/') === 0; });
+    if (hasVideo){
+      state.images = [];
+      state.videoFile = Array.prototype.find.call(files, function(f){ return f.type.indexOf('video/') === 0; });
+      el.videoHint.textContent = 'Video listo: ' + state.videoFile.name + '. Ajusta el intervalo y extrae los fotogramas.';
+      show(el.videoOptions);
+    } else {
+      state.frames = [];
+      hide(el.videoOptions);
+      addImageFiles(files);
+    }
+  });
+
+  /* ---------------- Llamada al backend (Cloud Function propia) ---------------- */
+
+  /* IMPORTANTE: esta app YA NO llama a Anthropic directamente desde el navegador
+     (eso solo funciona dentro de un artifact de Claude.ai, no en un archivo
+     abierto localmente ni en una pagina publicada en GitHub Pages/Firebase).
+     Debes desplegar la Cloud Function que viene junto a este archivo
+     (functions/index.js) y pegar aqui la URL que te entregue Firebase. */
+  var API_ENDPOINT = 'https://analizarextracto-535160461497.europe-west1.run.app';
+
+  function parseTransactionsJson(text){
+    var cleaned = (text || '').trim();
+    cleaned = cleaned.replace(/^```json/i, '').replace(/^```/, '').replace(/```$/, '').trim();
+    try{
+      var parsed = JSON.parse(cleaned);
+      if (Array.isArray(parsed)) return parsed;
+    } catch(e){
+      var start = cleaned.indexOf('[');
+      var end = cleaned.lastIndexOf(']');
+      if (start !== -1 && end !== -1 && end > start){
+        try{
+          var parsed2 = JSON.parse(cleaned.slice(start, end + 1));
+          if (Array.isArray(parsed2)) return parsed2;
+        } catch(e2){ /* se descarta */ }
+      }
+    }
+    return [];
+  }
+
+  async function extractTransactionsFromImage(dataUrl){
+    if (!API_ENDPOINT || API_ENDPOINT.indexOf('PEGA_AQUI') !== -1){
+      throw new Error('falta configurar el servidor: revisa el README y pega la URL de tu Cloud Function en API_ENDPOINT');
+    }
+    var mediaType = dataUrl.substring(5, dataUrl.indexOf(';'));
+    var base64 = dataUrl.split(',')[1];
+    var response = await fetch(API_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ image: base64, mediaType: mediaType })
+    });
+    if (!response.ok){
+      throw new Error('el servidor respondio ' + response.status);
+    }
+    var data = await response.json();
+    return parseTransactionsJson(data.text || '');
+  }
+
+  function stripAccents(s){
+    return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function toIsoDate(d){
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+
+  function addDays(d, n){
+    var copy = new Date(d);
+    copy.setDate(copy.getDate() + n);
+    return copy;
+  }
+
+  var WEEKDAYS_ES = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
+
+  function resolveRelativeFecha(text){
+    var t = stripAccents(String(text || '').trim().toLowerCase());
+    if (!t) return null;
+    var today = new Date();
+    if (t === 'hoy') return toIsoDate(today);
+    if (t === 'ayer') return toIsoDate(addDays(today, -1));
+    if (t === 'anteayer' || t === 'antier' || t === 'antes de ayer') return toIsoDate(addDays(today, -2));
+    var weekdayIdx = WEEKDAYS_ES.indexOf(t);
+    if (weekdayIdx !== -1){
+      var todayIdx = today.getDay();
+      var diff = (todayIdx - weekdayIdx + 7) % 7;
+      if (diff === 0) diff = 7;
+      return toIsoDate(addDays(today, -diff));
+    }
+    return null;
+  }
+
+  function normalizeTx(raw){
+    var tipo = (raw.tipo || '').toString().toLowerCase().indexOf('abono') !== -1 ? 'abono' : 'cargo';
+    var fechaRaw = (raw.fecha || '').toString().trim();
+    var resolved = resolveRelativeFecha(fechaRaw);
+    return {
+      id: nextId(),
+      fecha: resolved || fechaRaw,
+      descripcion: (raw.descripcion || '').toString().trim(),
+      monto: toNumber(raw.monto),
+      tipo: tipo,
+      categoria: ''
+    };
+  }
+
+  function logProgress(text, warn){
+    var li = document.createElement('li');
+    li.textContent = text;
+    if (warn) li.className = 'warn';
+    el.progressLog.appendChild(li);
+    el.progressLog.scrollTop = el.progressLog.scrollHeight;
+  }
+
+  function updateProgressBar(done, total, label){
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    el.progressFill.style.width = pct + '%';
+    el.progressLabel.textContent = label;
+  }
+
+  el.processBtn.addEventListener('click', async function(){
+    var items = state.images
+      .filter(function(i){ return !!i.dataUrl; })
+      .map(function(i, idx){ return { label: 'Captura ' + (idx + 1), dataUrl: i.dataUrl }; });
+    state.frames.filter(function(f){ return f.included; }).forEach(function(f){
+      items.push({ label: 'Fotograma ' + formatTime(f.time), dataUrl: f.dataUrl });
+    });
+    if (items.length === 0) return;
+
+    hide(el.uploadSection); hide(el.videoOptions); hide(el.previewSection);
+    show(el.progressSection);
+    el.progressLog.innerHTML = '';
+    updateProgressBar(0, items.length, 'Empezando…');
+
+    var all = [];
+    for (var i = 0; i < items.length; i++){
+      updateProgressBar(i, items.length, 'Leyendo ' + items[i].label + ' (' + (i + 1) + ' de ' + items.length + ')…');
+      try{
+        var txs = await extractTransactionsFromImage(items[i].dataUrl);
+        txs.forEach(function(t){ all.push(normalizeTx(t)); });
+        logProgress(items[i].label + ': ' + txs.length + ' movimiento(s) encontrados');
+      } catch(err){
+        logProgress(items[i].label + ': no se pudo leer (' + err.message + ')', true);
+      }
+    }
+    updateProgressBar(items.length, items.length, 'Sumando a tu historial…');
+    mergeIntoHistorial(all);
+
+    var newestKey = null;
+    all.forEach(function(t){
+      var k = eraKeyFor(t.fecha);
+      if (k !== '0000-00' && (!newestKey || k > newestKey)) newestKey = k;
+    });
+    if (newestKey) state.selectedMonth = newestKey;
+
+    renderResults();
+
+    state.images = [];
+    state.frames = [];
+    state.videoFile = null;
+    el.videoHint.textContent = '';
+
+    hide(el.progressSection);
+    show(el.uploadSection);
+    show(el.resultsSection);
+  });
+
+  /* ---------------- Resultados / recibo editable, navegado por mes ---------------- */
+
+  var MONTH_FORMATTER = new Intl.DateTimeFormat('es', { month: 'long', year: 'numeric' });
+
+  function eraKeyFor(fecha){
+    var m = /^(\d{4})-(\d{2})-\d{2}$/.exec(fecha || '');
+    if (!m) return '0000-00';
+    return m[1] + '-' + m[2];
+  }
+
+  function eraLabelFor(key){
+    if (key === '0000-00') return 'Sin fecha';
+    var parts = key.split('-');
+    var d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, 1);
+    var label = MONTH_FORMATTER.format(d);
+    return label.charAt(0).toUpperCase() + label.slice(1);
+  }
+
+  function currentMonthKey(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  }
+
+  function getAvailableMonthKeys(){
+    var set = {};
+    state.transactions.forEach(function(t){
+      var k = eraKeyFor(t.fecha);
+      if (k !== '0000-00') set[k] = true;
+    });
+    set[currentMonthKey()] = true;
+    var arr = Object.keys(set);
+    arr.sort();
+    return arr;
+  }
+
+  function hasUndatedTx(){
+    return state.transactions.some(function(t){ return eraKeyFor(t.fecha) === '0000-00'; });
+  }
+
+  function renderMonthNav(){
+    var months = getAvailableMonthKeys();
+    if (!state.selectedMonth || (months.indexOf(state.selectedMonth) === -1 && state.selectedMonth !== '0000-00')){
+      state.selectedMonth = currentMonthKey();
+    }
+
+    var optionsHtml = months.slice().reverse().map(function(k){
+      return '<option value="' + k + '"' + (k === state.selectedMonth ? ' selected' : '') + '>' + eraLabelFor(k) + '</option>';
+    }).join('');
+    if (hasUndatedTx()){
+      optionsHtml += '<option value="0000-00"' + (state.selectedMonth === '0000-00' ? ' selected' : '') + '>Sin fecha</option>';
+    }
+    el.monthSelect.innerHTML = optionsHtml;
+
+    var idx = months.indexOf(state.selectedMonth);
+    var isUndated = state.selectedMonth === '0000-00';
+    el.monthPrevBtn.disabled = isUndated || idx <= 0;
+    el.monthNextBtn.disabled = isUndated || idx === -1 || idx >= months.length - 1;
+    el.monthTodayBtn.classList.toggle('hidden', state.selectedMonth === currentMonthKey());
+  }
+
+  el.monthSelect.addEventListener('change', function(){
+    state.selectedMonth = this.value;
+    renderResults();
+  });
+  el.monthPrevBtn.addEventListener('click', function(){
+    var months = getAvailableMonthKeys();
+    var idx = months.indexOf(state.selectedMonth);
+    if (idx > 0){ state.selectedMonth = months[idx - 1]; renderResults(); }
+  });
+  el.monthNextBtn.addEventListener('click', function(){
+    var months = getAvailableMonthKeys();
+    var idx = months.indexOf(state.selectedMonth);
+    if (idx !== -1 && idx < months.length - 1){ state.selectedMonth = months[idx + 1]; renderResults(); }
+  });
+  el.monthTodayBtn.addEventListener('click', function(){
+    state.selectedMonth = currentMonthKey();
+    renderResults();
+  });
+
+  function renderResults(){
+    renderMonthNav();
+    el.txBody.innerHTML = '';
+
+    var monthTxs = state.transactions.filter(function(tx){ return eraKeyFor(tx.fecha) === state.selectedMonth; });
+    monthTxs.sort(function(a, b){ return (a.fecha || '').localeCompare(b.fecha || ''); });
+
+    monthTxs.forEach(function(tx){
+      var tr = document.createElement('tr');
+      tr.dataset.id = tx.id;
+      tr.className = tx.tipo === 'abono' ? 'row-abono' : 'row-cargo';
+      tr.innerHTML =
+        '<td class="cell-fecha" contenteditable="true">' + escapeHtml(tx.fecha) + '</td>' +
+        '<td class="cell-desc" contenteditable="true">' + escapeHtml(tx.descripcion) + '</td>' +
+        '<td class="cell-monto" contenteditable="true">' + formatNumber(tx.monto) + '</td>' +
+        '<td class="cell-cat">' + buildCategorySelect(tx) + '</td>' +
+        '<td class="cell-actions">' +
+          '<button class="row-toggle" data-action="toggle" title="Cambiar entre gasto y abono">' + (tx.tipo === 'abono' ? '+' : '\u2212') + '</button>' +
+          '<button class="row-delete" data-action="delete" title="Eliminar">\u00d7</button>' +
+        '</td>';
+      el.txBody.appendChild(tr);
+    });
+
+    el.receiptSub.textContent = eraLabelFor(state.selectedMonth) + ' — ' + monthTxs.length + (monthTxs.length === 1 ? ' movimiento' : ' movimientos');
+
+    el.emptyNote.classList.toggle('hidden', monthTxs.length > 0);
+    el.emptyNote.textContent = state.selectedMonth === currentMonthKey()
+      ? 'Aún no hay movimientos este mes. Sube un extracto o agrega una fila a mano.'
+      : 'No hay movimientos guardados en este mes.';
+
+    updateTotals(monthTxs);
+    renderDividido();
+  }
+
+  function buildCategorySelect(tx){
+    var options = '<option value=""' + (tx.categoria ? '' : ' selected') + '>Sin asignar</option>';
+    CATEGORIES.forEach(function(c){
+      options += '<option value="' + c.value + '"' + (tx.categoria === c.value ? ' selected' : '') + '>' + c.label + '</option>';
+    });
+    return '<select class="cat-select' + (tx.categoria ? ' is-set' : '') + '" data-action="categoria">' + options + '</select>';
+  }
+
+  function findTx(id){
+    return state.transactions.find(function(t){ return t.id === id; });
+  }
+
+  el.txBody.addEventListener('blur', function(e){
+    var td = e.target.closest('td[contenteditable]');
+    if (!td) return;
+    var tr = td.closest('tr');
+    var tx = findTx(tr.dataset.id);
+    if (!tx) return;
+    if (td.classList.contains('cell-fecha')) tx.fecha = td.textContent.trim();
+    else if (td.classList.contains('cell-desc')) tx.descripcion = td.textContent.trim();
+    else if (td.classList.contains('cell-monto')){
+      tx.monto = toNumber(td.textContent);
+      td.textContent = formatNumber(tx.monto);
+    }
+    saveHistorial(state.transactions);
+    renderResults();
+  }, true);
+
+  el.txBody.addEventListener('click', function(e){
+    var toggleBtn = e.target.closest('[data-action="toggle"]');
+    var deleteBtn = e.target.closest('[data-action="delete"]');
+    var tr = e.target.closest('tr');
+    if (!tr || !tr.dataset.id) return;
+    var tx = findTx(tr.dataset.id);
+    if (!tx) return;
+    if (toggleBtn){
+      tx.tipo = tx.tipo === 'abono' ? 'cargo' : 'abono';
+      saveHistorial(state.transactions);
+      renderResults();
+    } else if (deleteBtn){
+      state.transactions = state.transactions.filter(function(t){ return t.id !== tx.id; });
+      saveHistorial(state.transactions);
+      renderResults();
+    }
+  });
+
+  el.txBody.addEventListener('change', function(e){
+    var select = e.target.closest('[data-action="categoria"]');
+    if (!select) return;
+    var tr = select.closest('tr');
+    var tx = findTx(tr.dataset.id);
+    if (!tx) return;
+    tx.categoria = select.value;
+    saveHistorial(state.transactions);
+    select.classList.toggle('is-set', !!tx.categoria);
+    tr.classList.remove('row-flash');
+    void tr.offsetWidth;
+    tr.classList.add('row-flash');
+    renderDividido();
+  });
+
+  /* ---------------- Pestañas ---------------- */
+
+  function setActiveTab(tab){
+    var isHistorial = tab === 'historial';
+    el.tabBtnHistorial.classList.toggle('active', isHistorial);
+    el.tabBtnHistorial.setAttribute('aria-selected', isHistorial ? 'true' : 'false');
+    el.tabBtnDividido.classList.toggle('active', !isHistorial);
+    el.tabBtnDividido.setAttribute('aria-selected', !isHistorial ? 'true' : 'false');
+    el.tabHistorial.classList.toggle('hidden', !isHistorial);
+    el.tabDividido.classList.toggle('hidden', isHistorial);
+  }
+
+  el.tabBtnHistorial.addEventListener('click', function(){ setActiveTab('historial'); });
+  el.tabBtnDividido.addEventListener('click', function(){ setActiveTab('dividido'); renderDividido(); });
+
+  /* ---------------- Gastos divididos ---------------- */
+
+  function renderDividido(){
+    if (!el.dividedGrid) return;
+    var monthTxs = state.transactions.filter(function(t){ return eraKeyFor(t.fecha) === state.selectedMonth; });
+    var unassignedCount = monthTxs.filter(function(t){ return !t.categoria; }).length;
+    el.unassignedNote.textContent = unassignedCount > 0
+      ? unassignedCount + (unassignedCount === 1 ? ' movimiento sin clasificar en este mes.' : ' movimientos sin clasificar en este mes.') + ' Asígnalos desde la pestaña Historial.'
+      : (monthTxs.length > 0 ? 'Todo lo de este mes está clasificado.' : '');
+
+    el.dividedGrid.innerHTML = CATEGORIES.map(function(cat){
+      var items = monthTxs.filter(function(t){ return t.categoria === cat.value; });
+      items.sort(function(a, b){ return (a.fecha || '').localeCompare(b.fecha || ''); });
+      var subtotal = items.reduce(function(sum, t){ return sum + (t.tipo === 'abono' ? -t.monto : t.monto); }, 0);
+
+      var rowsHtml = items.length === 0
+        ? '<p class="divided-empty">Nada asignado todavía.</p>'
+        : items.map(function(t){
+            return '<div class="divided-row" data-id="' + t.id + '">' +
+              '<span class="divided-date">' + escapeHtml(t.fecha || '\u2014') + '</span>' +
+              '<span class="divided-desc">' + escapeHtml(t.descripcion || '(sin descripción)') + '</span>' +
+              '<span class="divided-amount ' + (t.tipo === 'abono' ? 'divided-abono' : 'divided-cargo') + '">' + formatNumber(t.monto) + '</span>' +
+              '<button class="divided-remove" data-action="unassign" data-id="' + t.id + '" title="Quitar de esta categoría">\u00d7</button>' +
+            '</div>';
+          }).join('');
+
+      return '<div class="divided-card">' +
+        '<h3>' + escapeHtml(cat.label) + '</h3>' +
+        rowsHtml +
+        (items.length > 0 ? '<div class="divided-subtotal"><span>' + items.length + (items.length === 1 ? ' movimiento' : ' movimientos') + '</span><span>' + formatNumber(subtotal) + '</span></div>' : '') +
+      '</div>';
+    }).join('');
+  }
+
+  el.dividedGrid.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-action="unassign"]');
+    if (!btn) return;
+    var tx = findTx(btn.dataset.id);
+    if (!tx) return;
+    tx.categoria = '';
+    saveHistorial(state.transactions);
+    renderDividido();
+    renderResultsTableOnly();
+  });
+
+  function renderResultsTableOnly(){
+    var selects = el.txBody.querySelectorAll('[data-action="categoria"]');
+    selects.forEach(function(sel){
+      var tr = sel.closest('tr');
+      var tx = findTx(tr.dataset.id);
+      if (!tx) return;
+      sel.value = tx.categoria;
+      sel.classList.toggle('is-set', !!tx.categoria);
+    });
+  }
+
+  function updateTotals(list){
+    var gastos = 0, abonos = 0;
+    list.forEach(function(t){
+      if (t.tipo === 'abono') abonos += t.monto; else gastos += t.monto;
+    });
+    el.totalGastos.textContent = formatNumber(gastos);
+    el.totalAbonos.textContent = formatNumber(abonos);
+    el.totalNeto.textContent = formatNumber(abonos - gastos);
+  }
+
+  el.addRowBtn.addEventListener('click', function(){
+    var fecha = (state.selectedMonth && state.selectedMonth !== '0000-00') ? state.selectedMonth + '-01' : '';
+    state.transactions.push({ id: nextId(), fecha: fecha, descripcion: '', monto: 0, tipo: 'cargo', categoria: '' });
+    saveHistorial(state.transactions);
+    renderResults();
+    var rows = el.txBody.querySelectorAll('tr[data-id]');
+    var last = rows[rows.length - 1];
+    if (last) last.querySelector('.cell-fecha').focus();
+  });
+
+  el.clearHistoryBtn.addEventListener('click', function(){
+    var ok = window.confirm('¿Vaciar todo el historial guardado en este navegador? Esta acción no se puede deshacer.');
+    if (!ok) return;
+    state.transactions = [];
+    state.selectedMonth = currentMonthKey();
+    saveHistorial(state.transactions);
+    renderResults();
+  });
+
+  /* ---------------- Exportar copia ---------------- */
+
+  function csvEscape(v){
+    var s = String(v == null ? '' : v);
+    if (/[",\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  el.exportCsvBtn.addEventListener('click', function(){
+    var header = ['Fecha', 'Descripcion', 'Monto', 'Tipo', 'Categoria'];
+    var catLabels = { mariam: 'Mariam', casita: 'Casita', marce: 'Marce', otros: 'Otros' };
+    var rows = state.transactions.map(function(t){
+      return [t.fecha, t.descripcion, t.monto, t.tipo === 'abono' ? 'Abono' : 'Cargo', catLabels[t.categoria] || ''];
+    });
+    var csv = [header].concat(rows).map(function(r){ return r.map(csvEscape).join(','); }).join('\n');
+    var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    triggerDownload(blob, 'finanzas-mariam.csv');
+  });
+
+  /* ---------------- Arranque ---------------- */
+
+  state.transactions = loadHistorial();
+  if (state.transactions.length > 0){
+    renderResults();
+    show(el.resultsSection);
+  }
+
+})();
+</script>
+</body>
+</html>
